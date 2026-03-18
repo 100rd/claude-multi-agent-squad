@@ -100,6 +100,7 @@ yarn.lock
 # The 'project/' directory contains all user work
 # Each subdirectory can be its own git repository
 project/
+projects/
 
 # Archive (old/migrated content)
 archive/
@@ -114,11 +115,19 @@ worktrees/
 
 # Project-specific files (generated during setup)
 PROJECT_STATUS.md
+PROJECT.md
 TEST_REPORT.md
 PROJECT_STATUS_REPORT.md
+REPOS_ANALYSIS.md
+
+# MCP setup/fix docs (local only)
+MCP_*.md
+docs/MCP_*.md
+scripts/fix-jira-mcp.sh
 
 # Claude local settings (contains user-specific permissions)
 .claude/settings.local.json
+.claude/settings.json.backup*
 .claude/plans/
 .claude/todos/
 .claude/projects/
