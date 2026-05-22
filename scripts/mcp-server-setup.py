@@ -31,6 +31,16 @@ class MCPServerSetup:
                 "args": ["-y", "@modelcontextprotocol/server-github"],
                 "env": {"GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"}
             },
+            "gitlab": {
+                "name": "GitLab Integration",
+                "description": "Manage repositories, issues, and MRs",
+                "command": "npx",
+                "args": ["-y", "@modelcontextprotocol/server-gitlab"],
+                "env": {
+                    "GITLAB_PERSONAL_ACCESS_TOKEN": "${GITLAB_TOKEN}",
+                    "GITLAB_API_URL": "${GITLAB_API_URL}"
+                }
+            },
             "jira": {
                 "name": "Jira Integration",
                 "description": "Manage Jira tickets and sprints",
@@ -182,7 +192,7 @@ class MCPServerSetup:
         print("━" * 50)
         
         categories = {
-            "Project Management": ["github", "jira", "linear", "notion", "confluence"],
+            "Project Management": ["github", "gitlab", "jira", "linear", "notion", "confluence"],
             "Communication": ["slack"],
             "Development": ["database", "filesystem", "memory", "testrunner"],
             "DevOps": ["docker", "kubernetes", "monitoring"],
@@ -204,14 +214,15 @@ class MCPServerSetup:
         # Ask about project management
         pm_response = self._ask_user(
             "What project management tool do you use?",
-            ["a", "b", "c", "d", "e", "f"],
+            ["a", "b", "c", "d", "e", "f", "g"],
             {
                 "a": "GitHub Issues",
-                "b": "Jira",
-                "c": "Linear",
-                "d": "Notion",
-                "e": "None",
-                "f": "Multiple tools"
+                "b": "GitLab Issues",
+                "c": "Jira",
+                "d": "Linear",
+                "e": "Notion",
+                "f": "None",
+                "g": "Multiple tools"
             }
         )
         
@@ -221,21 +232,24 @@ class MCPServerSetup:
         if pm_response == "a":
             selected_servers.append("github")
         elif pm_response == "b":
-            selected_servers.append("jira")
+            selected_servers.append("gitlab")
         elif pm_response == "c":
-            selected_servers.append("linear")
+            selected_servers.append("jira")
         elif pm_response == "d":
+            selected_servers.append("linear")
+        elif pm_response == "e":
             selected_servers.append("notion")
-        elif pm_response == "f":
+        elif pm_response == "g":
             # Let them select multiple
             print("\nSelect all that apply (comma-separated):")
             print("  1) GitHub Issues")
-            print("  2) Jira")
-            print("  3) Linear")
-            print("  4) Notion")
+            print("  2) GitLab Issues")
+            print("  3) Jira")
+            print("  4) Linear")
+            print("  5) Notion")
             choices = input("Enter numbers: ").strip()
             
-            pm_map = {"1": "github", "2": "jira", "3": "linear", "4": "notion"}
+            pm_map = {"1": "github", "2": "gitlab", "3": "jira", "4": "linear", "5": "notion"}
             for choice in choices.split(","):
                 if choice.strip() in pm_map:
                     selected_servers.append(pm_map[choice.strip()])

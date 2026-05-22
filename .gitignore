@@ -99,8 +99,8 @@ yarn.lock
 # User Project Directory
 # The 'project/' directory contains all user work
 # Each subdirectory can be its own git repository
-project/
-projects/
+**/project/
+**/projects/
 
 # Archive (old/migrated content)
 archive/
