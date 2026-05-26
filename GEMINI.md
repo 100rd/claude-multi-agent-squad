@@ -44,8 +44,8 @@ Standardized core versions used across the platform:
 This project is configured with **Auto-Approval** for standard development tools to ensure a seamless workflow.
 - **Auto-Approved Tools**: `read_file`, `write_file`, `replace`, `grep_search`, `glob`, `run_shell_command`, and `list_directory`.
 - **Infrastructure Safety**: While tools are auto-approved, infrastructure operations follow the `auto-approve-protocol.md`:
-    - `terragrunt plan`: Auto-approved in `dev` and `staging`.
-    - `terragrunt apply/destroy`: **STRICTLY BLOCKED** for agents. Must be handled via CI/CD pipelines.
+    - `terragrunt plan`: Auto-approved in non-production environments (e.g., `shared`, `dev`, `staging`).
+    - `terragrunt apply/destroy`: Permitted and auto-approved for **non-production / non-management** environments (e.g., `shared`, `dev`, `staging`, `developer-sandbox`, `log-archive`, `analytics`, `security`, `third-party`). **STRICTLY BLOCKED** for production and management environments (`production`, `prod`, `management`), which must be handled via CI/CD pipelines.
 - **Secrets**: Auto-approval does **not** bypass secret detection. Any attempt to write or log sensitive data will be blocked by system hooks.
 
 ## Resource Access Protocol (MANDATORY)

@@ -17,27 +17,31 @@ Agents (including those in `/pipeline`, `/infra-team`, `/batch-issues`, and all 
 | `terragrunt plan` | Verify Terragrunt changes |
 | `terragrunt hcl format` | Format HCL |
 
-Agents are **NEVER** permitted to run:
+Agents are **NEVER** permitted to run for **production or management environments (`production`, `prod`, `management`)**:
 
 | Blocked | Reason |
 |---------|--------|
-| `terraform apply` | CI/CD only, from main branch after PR merge |
-| `terraform destroy` | CI/CD only, from main branch after PR merge |
-| `terragrunt apply` | CI/CD only, from main branch after PR merge |
-| `terragrunt run-all apply` | CI/CD only, from main branch after PR merge |
-| `terragrunt destroy` | CI/CD only, from main branch after PR merge |
-| `terragrunt run-all destroy` | CI/CD only, from main branch after PR merge |
+| `terraform apply` (prod/mgm) | CI/CD only, from main branch after PR merge |
+| `terraform destroy` (prod/mgm) | CI/CD only, from main branch after PR merge |
+| `terragrunt apply` (prod/mgm) | CI/CD only, from main branch after PR merge |
+| `terragrunt run-all apply` (prod/mgm) | CI/CD only, from main branch after PR merge |
+| `terragrunt destroy` (prod/mgm) | CI/CD only, from main branch after PR merge |
+| `terragrunt run-all destroy` (prod/mgm) | CI/CD only, from main branch after PR merge |
 
-**This rule has NO exceptions, NO overrides, and NO auto-approve modes for apply/destroy.**
+*Note: For **non-production and non-management** environments (such as `shared`, `dev`, `staging`, `developer-sandbox`), agents are permitted to run `apply` and `destroy` operations autonomously to accelerate workspace verification.*
 
-## Environment Rules for `terraform plan`
+**This rule has NO exceptions, NO overrides, and NO auto-approve modes for production or management apply/destroy.**
 
-| Environment | terraform plan | terraform apply | terraform destroy |
-|-------------|---------------|----------------|-------------------|
-| **dev** | AUTO-APPROVED | BLOCKED (CI/CD only) | BLOCKED (CI/CD only) |
-| **staging** | AUTO-APPROVED | BLOCKED (CI/CD only) | BLOCKED (CI/CD only) |
-| **prod** | BLOCKED (human required) | BLOCKED (CI/CD only) | BLOCKED (CI/CD only) |
-| **unknown** | CHECKPOINT | BLOCKED (CI/CD only) | BLOCKED (CI/CD only) |
+## Environment Rules for Terraform / Terragrunt Operations
+
+| Environment | Plan | Apply | Destroy |
+|-------------|------|-------|---------|
+| **dev** | AUTO-APPROVED | AUTO-APPROVED | AUTO-APPROVED |
+| **staging** | AUTO-APPROVED | AUTO-APPROVED | AUTO-APPROVED |
+| **shared** | AUTO-APPROVED | AUTO-APPROVED | AUTO-APPROVED |
+| **other non-prod** | AUTO-APPROVED | AUTO-APPROVED | AUTO-APPROVED |
+| **prod / management** | BLOCKED (human required) | BLOCKED (CI/CD only) | BLOCKED (CI/CD only) |
+| **unknown** | CHECKPOINT | CHECKPOINT | CHECKPOINT |
 
 ### How Environment Is Detected
 
@@ -97,7 +101,7 @@ When operating autonomously (in a `/pipeline` team), the Lead can auto-approve t
 
 ### Hard Blocks (Cannot Override)
 
-1. **No terraform apply/destroy from agents** -- CI/CD only from main branch
+1. **No terraform apply/destroy from agents for production/management environments** -- CI/CD only from main branch
 2. **No commits/merges to main/master** -- feature branches only
 3. **No hardcoded secrets** in commands or files
 4. **No push to main/master** -- must create PR
