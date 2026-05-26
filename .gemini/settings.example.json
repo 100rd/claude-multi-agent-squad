@@ -1,0 +1,97 @@
+{
+  "_comment": "Copy this file to settings.json and fill in real values. settings.json is gitignored.",
+  "mcpServers": {
+    "aws-api": {
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-api-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_REGION": "us-east-1"
+      }
+    },
+    "aws-iac": {
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-iac-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "gitlab": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gitlab"
+      ],
+      "env": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "YOUR_GITLAB_PAT_HERE",
+        "GITLAB_API_URL": "https://gitlab.com/api/v4"
+      }
+    },
+    "jira": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-jira"
+      ],
+      "env": {
+        "JIRA_URL": "https://your-org.atlassian.net",
+        "JIRA_USERNAME": "your-email@your-org.example",
+        "JIRA_API_TOKEN": "YOUR_JIRA_API_TOKEN_HERE"
+      }
+    }
+  },
+  "tools": {
+    "allowed": [
+      "read_file",
+      "grep_search",
+      "glob",
+      "run_shell_command",
+      "write_file",
+      "replace",
+      "list_directory",
+      "ask_user",
+      "update_topic",
+      "invoke_agent",
+      "enter_plan_mode",
+      "activate_skill",
+      "google_web_search",
+      "web_fetch",
+      "mcp_aws-api_call_aws",
+      "mcp_aws-api_suggest_aws_commands",
+      "mcp_aws-iac_validate_cloudformation_template",
+      "mcp_aws-iac_check_cloudformation_template_compliance",
+      "mcp_aws-iac_search_cdk_documentation",
+      "mcp_aws-iac_search_cloudformation_documentation",
+      "mcp_aws-iac_search_cdk_samples_and_constructs",
+      "mcp_aws-iac_cdk_best_practices",
+      "mcp_aws-iac_read_iac_documentation_page",
+      "mcp_aws-iac_troubleshoot_cloudformation_deployment",
+      "mcp_aws-iac_get_cloudformation_deploy_validation_instructions",
+      "jira_get_issue",
+      "jira_search",
+      "jira_create_issue",
+      "jira_update_issue",
+      "jira_add_comment",
+      "jira_get_transitions",
+      "jira_list_projects",
+      "jira_get_project",
+      "gitlab_list_projects",
+      "gitlab_get_project",
+      "gitlab_list_merge_requests",
+      "gitlab_create_merge_request",
+      "gitlab_create_issue",
+      "gitlab_list_issues",
+      "gitlab_get_issue",
+      "gitlab_get_merge_request",
+      "gitlab_get_merge_request_changes",
+      "gitlab_get_merge_request_diffs"
+    ]
+  },
+  "security": {
+    "enablePermanentToolApproval": true,
+    "autoAddToPolicyByDefault": true
+  }
+}
