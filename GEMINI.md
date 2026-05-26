@@ -49,6 +49,6 @@ This project is configured with **Auto-Approval** for standard development tools
 - **Secrets**: Auto-approval does **not** bypass secret detection. Any attempt to write or log sensitive data will be blocked by system hooks.
 
 ## Resource Access Protocol (MANDATORY)
-- **Jira:** For any URL matching `example-org.atlassian.net/browse/([A-Z]+-[0-9]+)`, you MUST use `jira_get_issue` (or appropriate Jira MCP tool) with the extracted issue ID. Never use `web_fetch` for Jira issues.
+- **Jira:** For any URL matching `[a-z0-9-]+\.atlassian\.net/browse/([A-Z]+-[0-9]+)`, you MUST use `jira_get_issue` (or appropriate Jira MCP tool) with the extracted issue ID. Never use `web_fetch` for Jira issues.
 - **GitLab:** For any `gitlab.com` or internal GitLab links, prefer `gitlab_*` MCP tools for metadata, MRs, or issues.
 - **Rationale:** MCP tools use authorized API access, whereas `web_fetch` often fails due to authentication walls.

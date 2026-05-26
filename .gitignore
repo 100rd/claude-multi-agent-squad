@@ -16,33 +16,226 @@ Icon?
 *.swn
 *~
 
-# Environment / Secrets
+# ─────────────────────────────────────────────────────────────────────────────
+# SECRETS & CREDENTIALS — be paranoid, prefer false positives over leaks.
+# If you intentionally need to commit one of these (e.g. .env.example, a public
+# cert), add an explicit `!` exception below the matching rule.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Environment files
 .env
 .env.*
 !.env.example
+!.env.sample
+!.env.template
+
+# Generic key/cert formats
 *.pem
 *.key
+!*.pub.key
+*.priv
+*.private
 *.p12
 *.pfx
 *.crt
 *.cer
 *.csr
+*.der
+*.jks
+*.keystore
+*.truststore
+*.bks
+*.pkcs12
+*.ppk
+
+# GPG / PGP
+*.gpg
+*.pgp
+secring.*
+pubring.*
+.gnupg/
+
+# SSH keys (private — *.pub is safe to commit)
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*_rsa
+*_dsa
+*_ecdsa
+*_ed25519
+!*_rsa.pub
+!*_dsa.pub
+!*_ecdsa.pub
+!*_ed25519.pub
+authorized_keys
+.ssh/
+
+# Generic credentials/tokens by name
 credentials.json
+credentials.yaml
+credentials.yml
+credentials.toml
 service-account*.json
+service_account*.json
+*credentials*.json
+*credentials*.yaml
+*credentials*.yml
+*-credentials.*
+!*.example.*
+!*.sample.*
 **/secrets.yaml
 **/secrets.yml
 **/secret.yaml
 **/secret.yml
+secrets/
+secret/
+private/
+keys/
+vault/
+*.token
+*.tokens
+.token
+.tokens
+*apikey*
+*api_key*
+*api-key*
 
-# Gemini CLI local settings (contains API tokens)
+# Encrypted blobs (often paired with a key file)
+*.enc
+*.encrypted
+*.aes
+
+# Password managers / keychain exports
+*.kdb
+*.kdbx
+*.agilekeychain
+*.opvault
+*.1pif
+*.1pux
+
+# Cloud providers — AWS
+.aws/
+.aws/credentials
+.aws/config
+*aws*credentials*
+.boto
+.boto3
+.s3cfg
+.passwd-s3fs
+
+# Cloud providers — GCP
+.gcloud/
+gcloud-*.json
+application_default_credentials.json
+*gcp*credentials*.json
+*gcp*service*account*.json
+
+# Cloud providers — Azure
+.azure/
+azure-credentials*
+*azure*credentials*
+
+# Cloud providers — DigitalOcean, Heroku, etc.
+.do/
+.heroku/
+.netlify/
+.vercel/
+
+# Kubernetes / kubeconfig
+.kube/
+kubeconfig
+*.kubeconfig
+kube-config*
+*.kubectl.yaml
+
+# Docker
+.docker/
+.dockercfg
+
+# HashiCorp Vault / Consul / Nomad
+.vault-token
+.vault/
+.consul-token
+.nomad-token
+
+# Terraform — variable files (often contain secrets), state already covered below
+*.tfvars
+*.auto.tfvars
+*.tfvars.json
+!*.tfvars.example
+!terraform.tfvars.example
+
+# Package manager auth
+.npmrc
+!.npmrc.example
+.yarnrc.yml
+.pypirc
+pip.conf
+.gem/credentials
+.bundle/config
+.cargo/credentials
+.cargo/credentials.toml
+.composer/auth.json
+
+# Database — credentials + dumps
+.pgpass
+.my.cnf
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.dump
+*.dump.gz
+*.dmp
+
+# Unix auth helpers
+.netrc
+_netrc
+.htpasswd
+.htdigest
+
+# HTTP traces / session captures (can contain Authorization headers, cookies)
+*.har
+cookies.txt
+*.cookiejar
+*.session
+
+# Memory/heap dumps (may contain secrets in memory)
+core
+core.*
+*.heapsnapshot
+heap-*.json
+heapdump-*.json
+
+# Framework-specific known secret files
+master.key
+credentials.yml.enc
+config/master.key
+config/credentials.yml.enc
+local_settings.py
+settings_local.py
+wp-config.php
+
+# AI tool local configs (frequently hold API keys / MCP tokens)
 .gemini/settings.json
+.claude/settings.local.json
+.cursor/mcp.json
+.cursor/config.json
+.windsurf/
+.windsurf-rules.local
+.continue/config.json
+.codeium/
+.zed/settings.local.json
+.cody/
+.aider*
+.tabnine/
+.copilot/
+mcp.json
+mcp-config.json
+.mcp/
 
 # Internal planning docs (not for public repo)
 conductor/
-
-# AWS
-.aws/credentials
-.aws/config
 
 # Terraform / Terragrunt
 **/.terraform/
