@@ -34,6 +34,12 @@ service-account*.json
 **/secret.yaml
 **/secret.yml
 
+# Gemini CLI local settings (contains API tokens)
+.gemini/settings.json
+
+# Internal planning docs (not for public repo)
+conductor/
+
 # AWS
 .aws/credentials
 .aws/config
