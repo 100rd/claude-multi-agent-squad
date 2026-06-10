@@ -66,3 +66,5 @@ phases:
 conventions:
   - pattern: "**/*.tf"
     rules_file: .claude/rules/terraform.md
+  - pattern: "**/*.hcl"
+    rules_file: .claude/rules/terragrunt.md

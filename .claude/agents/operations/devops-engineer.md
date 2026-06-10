@@ -331,7 +331,12 @@ data:
 
 ## Terragrunt Operations
 
-When working with Terragrunt, **ALWAYS** read `TERRAGRUNT_SKILL.md` and `TERRAGRUNT_QUICK_REFERENCE.md` from the repository root first.
+When working with Terragrunt, **ALWAYS** read the vendored skill first:
+`.claude/skills/terragrunt-skill/SKILL.md` (navigation hub) and load the matching
+`.claude/skills/terragrunt-skill/references/*.md` on demand. Repo-enforced rules:
+`.claude/rules/terragrunt.md`. Caveats (community, opinionated skill):
+`.claude/skills/terragrunt-skill/VENDORED.md`. Terragrunt wraps OpenTofu/Terraform — the
+`terraform-skill` and `.claude/rules/terraform.md` still apply to the module HCL underneath.
 
 ### DevOps Responsibilities for Terragrunt
 
